@@ -1,0 +1,31 @@
+# Fast (<10s), zero-network pre-commit hooks mirroring fast checks in .github/workflows/ci.yml.
+# Slower or network-dependent CI jobs (tflint, trivy, tofu validate, tofu test, terraform-docs)
+# continue to run in GitHub Actions.
+minimum_prek_version = "0.6.0"
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace", args = ["--markdown-linebreak-ext=md"] },
+  { id = "end-of-file-fixer" },
+  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "check-merge-conflict" },
+  { id = "check-added-large-files" },
+  { id = "check-case-conflict" },
+  { id = "check-yaml" },
+  { id = "check-json" },
+  { id = "check-toml" },
+  { id = "detect-private-key" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "tofu-fmt"
+name = "tofu fmt"
+language = "system"
+entry = "tofu fmt -check -recursive"
+files = "\\.(tf|tfvars|tofu|tftest\\.hcl)$"
+pass_filenames = false
